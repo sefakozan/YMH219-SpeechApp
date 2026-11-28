@@ -12,6 +12,10 @@ partial class MainForm
     private System.Windows.Forms.Button btnPause;
     private System.Windows.Forms.Button btnStopTts;
     private System.Windows.Forms.Button btnClearTts;
+    private System.Windows.Forms.Label lblVoice;
+    private System.Windows.Forms.ComboBox cmbVoice;
+    private System.Windows.Forms.Label lblRate;
+    private System.Windows.Forms.TrackBar trackRate;
 
     private System.Windows.Forms.GroupBox grpStt;
     private System.Windows.Forms.RichTextBox txtStt;
@@ -38,6 +42,10 @@ partial class MainForm
         this.btnPause = new System.Windows.Forms.Button();
         this.btnStopTts = new System.Windows.Forms.Button();
         this.btnClearTts = new System.Windows.Forms.Button();
+        this.lblVoice = new System.Windows.Forms.Label();
+        this.cmbVoice = new System.Windows.Forms.ComboBox();
+        this.lblRate = new System.Windows.Forms.Label();
+        this.trackRate = new System.Windows.Forms.TrackBar();
         this.grpStt = new System.Windows.Forms.GroupBox();
         this.txtStt = new System.Windows.Forms.RichTextBox();
         this.btnListen = new System.Windows.Forms.Button();
@@ -45,6 +53,7 @@ partial class MainForm
         this.btnClearStt = new System.Windows.Forms.Button();
         this.lblSttHint = new System.Windows.Forms.Label();
         this.grpTts.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)(this.trackRate)).BeginInit();
         this.grpStt.SuspendLayout();
         this.SuspendLayout();
         //
@@ -66,6 +75,10 @@ partial class MainForm
         this.grpTts.Controls.Add(this.btnPause);
         this.grpTts.Controls.Add(this.btnStopTts);
         this.grpTts.Controls.Add(this.btnClearTts);
+        this.grpTts.Controls.Add(this.lblVoice);
+        this.grpTts.Controls.Add(this.cmbVoice);
+        this.grpTts.Controls.Add(this.lblRate);
+        this.grpTts.Controls.Add(this.trackRate);
         this.grpTts.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.grpTts.Location = new System.Drawing.Point(12, 42);
         this.grpTts.Name = "grpTts";
@@ -122,6 +135,48 @@ partial class MainForm
         this.btnClearTts.Text = "Temizle";
         this.btnClearTts.UseVisualStyleBackColor = true;
         this.btnClearTts.Click += new System.EventHandler(this.btnClearTts_Click);
+        //
+        // lblVoice
+        //
+        this.lblVoice.AutoSize = true;
+        this.lblVoice.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+        this.lblVoice.Location = new System.Drawing.Point(16, 190);
+        this.lblVoice.Name = "lblVoice";
+        this.lblVoice.Size = new System.Drawing.Size(30, 15);
+        this.lblVoice.TabIndex = 5;
+        this.lblVoice.Text = "Ses:";
+        //
+        // cmbVoice
+        //
+        this.cmbVoice.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        this.cmbVoice.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+        this.cmbVoice.Location = new System.Drawing.Point(58, 186);
+        this.cmbVoice.Name = "cmbVoice";
+        this.cmbVoice.Size = new System.Drawing.Size(250, 23);
+        this.cmbVoice.TabIndex = 6;
+        this.cmbVoice.SelectedIndexChanged += new System.EventHandler(this.cmbVoice_SelectedIndexChanged);
+        //
+        // lblRate
+        //
+        this.lblRate.AutoSize = true;
+        this.lblRate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+        this.lblRate.Location = new System.Drawing.Point(330, 190);
+        this.lblRate.Name = "lblRate";
+        this.lblRate.Size = new System.Drawing.Size(30, 15);
+        this.lblRate.TabIndex = 7;
+        this.lblRate.Text = "Hız:";
+        //
+        // trackRate
+        //
+        this.trackRate.Location = new System.Drawing.Point(366, 182);
+        this.trackRate.Maximum = 10;
+        this.trackRate.Minimum = -10;
+        this.trackRate.Name = "trackRate";
+        this.trackRate.Size = new System.Drawing.Size(150, 45);
+        this.trackRate.TabIndex = 8;
+        this.trackRate.TickFrequency = 2;
+        this.trackRate.Value = 0;
+        this.trackRate.Scroll += new System.EventHandler(this.trackRate_Scroll);
         //
         // grpStt
         //
@@ -205,6 +260,7 @@ partial class MainForm
         this.Text = "YMH219 · Speech-to-Text / Text-to-Speech";
         this.grpTts.ResumeLayout(false);
         this.grpTts.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)(this.trackRate)).EndInit();
         this.grpStt.ResumeLayout(false);
         this.ResumeLayout(false);
     }

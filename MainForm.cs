@@ -28,7 +28,22 @@ public partial class MainForm : Form
             _stt.Dispose();
         };
 
+        LoadVoices();
+        trackRate.Value = _tts.Rate;
         SetStatus("Hazır");
+    }
+
+    private void LoadVoices()
+    {
+        cmbVoice.Items.Clear();
+        foreach (string name in _tts.GetVoiceNames())
+        {
+            cmbVoice.Items.Add(name);
+        }
+        if (cmbVoice.Items.Count > 0)
+        {
+            cmbVoice.SelectedIndex = 0;
+        }
     }
 
     // --- Text-to-Speech olayları ---
@@ -76,6 +91,16 @@ public partial class MainForm : Form
     }
 
     private void btnClearTts_Click(object sender, EventArgs e) => txtTts.Clear();
+
+    private void cmbVoice_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (cmbVoice.SelectedItem is string name)
+        {
+            _tts.SelectVoice(name);
+        }
+    }
+
+    private void trackRate_Scroll(object sender, EventArgs e) => _tts.Rate = trackRate.Value;
 
     private void OnTtsStateChanged(SynthesizerState state) => Ui(() =>
     {
