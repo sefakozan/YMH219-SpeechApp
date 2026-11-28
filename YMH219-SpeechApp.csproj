@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>YMH219_SpeechApp</RootNamespace>
+    <AssemblyName>YMH219-SpeechApp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows Konuşma API'si (TTS + STT). Yalnızca Windows üzerinde çalışır. -->
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
