@@ -148,9 +148,43 @@ public partial class MainForm : Form
 
     private void btnClearStt_Click(object sender, EventArgs e) => txtStt.Clear();
 
+    private void btnSaveStt_Click(object sender, EventArgs e)
+    {
+        if (txtStt.TextLength == 0)
+        {
+            MessageBox.Show(this, "Kaydedilecek metin bulunmuyor.", "Bilgi",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var dialog = new SaveFileDialog
+        {
+            Filter = "Metin dosyası (*.txt)|*.txt",
+            FileName = $"konusma_{DateTime.Now:yyyyMMdd_HHmmss}.txt"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            File.WriteAllText(dialog.FileName, txtStt.Text);
+            MessageBox.Show(this, "Metin kaydedildi.", "Başarılı",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"Dosya kaydedilemedi:\n{ex.Message}", "Hata",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     private void OnRecognized(string text) => Ui(() =>
     {
-        txtStt.AppendText(text + Environment.NewLine);
+        // Tanınan her ifade zaman damgasıyla eklenir (isteğe bağlı geliştirme).
+        txtStt.AppendText($"[{DateTime.Now:HH:mm:ss}] {text}{Environment.NewLine}");
     });
 
     private void OnSttError(string message) => Ui(() =>

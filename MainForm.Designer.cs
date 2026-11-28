@@ -22,6 +22,7 @@ partial class MainForm
     private System.Windows.Forms.Button btnListen;
     private System.Windows.Forms.Button btnStopStt;
     private System.Windows.Forms.Button btnClearStt;
+    private System.Windows.Forms.Button btnSaveStt;
     private System.Windows.Forms.Label lblSttHint;
 
     protected override void Dispose(bool disposing)
@@ -51,6 +52,7 @@ partial class MainForm
         this.btnListen = new System.Windows.Forms.Button();
         this.btnStopStt = new System.Windows.Forms.Button();
         this.btnClearStt = new System.Windows.Forms.Button();
+        this.btnSaveStt = new System.Windows.Forms.Button();
         this.lblSttHint = new System.Windows.Forms.Label();
         this.grpTts.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.trackRate)).BeginInit();
@@ -184,6 +186,7 @@ partial class MainForm
         this.grpStt.Controls.Add(this.btnListen);
         this.grpStt.Controls.Add(this.btnStopStt);
         this.grpStt.Controls.Add(this.btnClearStt);
+        this.grpStt.Controls.Add(this.btnSaveStt);
         this.grpStt.Controls.Add(this.lblSttHint);
         this.grpStt.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.grpStt.Location = new System.Drawing.Point(12, 282);
@@ -234,6 +237,16 @@ partial class MainForm
         this.btnClearStt.Text = "Temizle";
         this.btnClearStt.UseVisualStyleBackColor = true;
         this.btnClearStt.Click += new System.EventHandler(this.btnClearStt_Click);
+        //
+        // btnSaveStt
+        //
+        this.btnSaveStt.Location = new System.Drawing.Point(524, 134);
+        this.btnSaveStt.Name = "btnSaveStt";
+        this.btnSaveStt.Size = new System.Drawing.Size(156, 30);
+        this.btnSaveStt.TabIndex = 4;
+        this.btnSaveStt.Text = ".txt Kaydet";
+        this.btnSaveStt.UseVisualStyleBackColor = true;
+        this.btnSaveStt.Click += new System.EventHandler(this.btnSaveStt_Click);
         //
         // lblSttHint
         //
