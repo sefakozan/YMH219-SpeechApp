@@ -1,6 +1,6 @@
 # YMH219 · Speech-to-Text ve Text-to-Speech Uygulaması
 
-Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (6. Ödev) kapsamında
+Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (4. Ödev) kapsamında
 geliştirilmiş, ses ve metin arasında **çift yönlü** dönüşüm yapan bir Windows Forms
 uygulamasıdır. Kullanıcı yazdığı metni sesli okutabilir (Text-to-Speech) ve
 mikrofondan gelen konuşmayı metne çevirebilir (Speech-to-Text).
