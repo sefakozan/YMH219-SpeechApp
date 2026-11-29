@@ -69,9 +69,9 @@ dotnet run --project YMH219-SpeechApp.csproj
 
 ## Ekran Görüntüleri
 
-| Uygulama ekranı |
-|---|
-| ![Uygulama ekranı](screenshots/spechapp.png) |
+| Uygulama ekranı | Türkçe seslendirme |
+|---|---|
+| ![Uygulama ekranı](screenshots/spechapp.png) | ![Türkçe seslendirme](screenshots/seslendirme.png) |
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
