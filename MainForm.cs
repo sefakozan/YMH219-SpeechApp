@@ -19,6 +19,8 @@ public partial class MainForm : Form
 
         _tts.StateChanged += OnTtsStateChanged;
         _stt.Recognized += OnRecognized;
+        _stt.Hypothesized += OnHypothesized;
+        _stt.StatusChanged += OnSttStatus;
         _stt.ErrorOccurred += OnSttError;
 
         FormClosing += (_, _) =>
@@ -129,16 +131,22 @@ public partial class MainForm : Form
 
     // --- Speech-to-Text olayları ---
 
-    private void btnListen_Click(object sender, EventArgs e)
+    private async void btnListen_Click(object sender, EventArgs e)
     {
-        _stt.Start();
+        btnListen.Enabled = false;
+        SetStatus("Konuşma tanıma hazırlanıyor...", active: true);
+
+        await _stt.StartAsync();
         if (_stt.IsListening)
         {
-            btnListen.Enabled = false;
             btnStopStt.Enabled = true;
             SetStatus("Dinleniyor (Speech-to-Text)... Konuşabilirsiniz.", active: true);
         }
-        // Hata olursa OnSttError çağrılır ve kullanıcı bilgilendirilir.
+        else
+        {
+            // Hata olursa OnSttError çağrılır ve kullanıcı bilgilendirilir.
+            btnListen.Enabled = true;
+        }
     }
 
     private void btnStopStt_Click(object sender, EventArgs e)
@@ -193,6 +201,16 @@ public partial class MainForm : Form
         txtStt.AppendText($"[{DateTime.Now:HH:mm:ss}] {text}{Environment.NewLine}");
     });
 
+    private void OnHypothesized(string partial) => Ui(() =>
+    {
+        if (_stt.IsListening)
+        {
+            SetStatus($"Dinleniyor... \"{partial}\"", active: true);
+        }
+    });
+
+    private void OnSttStatus(string message) => Ui(() => SetStatus(message, active: true));
+
     private void OnSttError(string message) => Ui(() =>
     {
         btnListen.Enabled = true;
@@ -201,8 +219,8 @@ public partial class MainForm : Form
         MessageBox.Show(this,
             "Mikrofona veya konuşma tanıma servisine erişilemedi.\n\n" +
             $"Ayrıntı: {message}\n\n" +
-            "Bir mikrofonun bağlı olduğundan ve sistemde uygun konuşma dili " +
-            "paketinin kurulu olduğundan emin olun.",
+            "Bir mikrofonun bağlı olduğundan ve Windows'un mikrofon izninin " +
+            "açık olduğundan emin olun (Ayarlar → Gizlilik → Mikrofon).",
             "Konuşma Tanıma Hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     });
 

@@ -256,7 +256,7 @@ partial class MainForm
         this.lblSttHint.Name = "lblSttHint";
         this.lblSttHint.Size = new System.Drawing.Size(496, 30);
         this.lblSttHint.TabIndex = 5;
-        this.lblSttHint.Text = "Not: Konuşma tanıma için sistemde ilgili dil paketinin kurulu olması gerekir.";
+        this.lblSttHint.Text = "Not: Türkçe konuşma tanıma çevrimdışı çalışır; dil modeli ilk kullanımda bir kez indirilir (~35 MB).";
         //
         // MainForm
         //
