@@ -1,5 +1,4 @@
 using System.Drawing;
-using System.Speech.Synthesis;
 using System.Windows.Forms;
 
 namespace YMH219_SpeechApp;
@@ -30,7 +29,15 @@ public partial class MainForm : Form
 
         LoadVoices();
         trackRate.Value = _tts.Rate;
-        SetStatus("Hazır");
+
+        if (_tts.HasTurkishVoice)
+        {
+            SetStatus("Hazır");
+        }
+        else
+        {
+            SetStatus("Türkçe ses bulunamadı: Ayarlar → Saat ve dil → Konuşma → Ses ekle");
+        }
     }
 
     private void LoadVoices()
@@ -42,13 +49,14 @@ public partial class MainForm : Form
         }
         if (cmbVoice.Items.Count > 0)
         {
-            cmbVoice.SelectedIndex = 0;
+            // Servis Türkçe sesi varsayılan olarak seçer; listede de o ses seçili görünür.
+            cmbVoice.SelectedIndex = Math.Max(0, _tts.SelectedVoiceIndex);
         }
     }
 
     // --- Text-to-Speech olayları ---
 
-    private void btnSpeak_Click(object sender, EventArgs e)
+    private async void btnSpeak_Click(object sender, EventArgs e)
     {
         string text = txtTts.Text.Trim();
         if (text.Length == 0)
@@ -60,8 +68,8 @@ public partial class MainForm : Form
 
         try
         {
-            _tts.Speak(text);
             btnPause.Text = "Duraklat";
+            await _tts.SpeakAsync(text);
         }
         catch (Exception ex)
         {
@@ -72,12 +80,12 @@ public partial class MainForm : Form
 
     private void btnPause_Click(object sender, EventArgs e)
     {
-        if (_tts.State == SynthesizerState.Speaking)
+        if (_tts.State == SpeechState.Speaking)
         {
             _tts.Pause();
             btnPause.Text = "Devam Et";
         }
-        else if (_tts.State == SynthesizerState.Paused)
+        else if (_tts.State == SpeechState.Paused)
         {
             _tts.Resume();
             btnPause.Text = "Duraklat";
@@ -94,25 +102,23 @@ public partial class MainForm : Form
 
     private void cmbVoice_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (cmbVoice.SelectedItem is string name)
-        {
-            _tts.SelectVoice(name);
-        }
+        _tts.SelectVoice(cmbVoice.SelectedIndex);
     }
 
     private void trackRate_Scroll(object sender, EventArgs e) => _tts.Rate = trackRate.Value;
 
-    private void OnTtsStateChanged(SynthesizerState state) => Ui(() =>
+    private void OnTtsStateChanged(SpeechState state) => Ui(() =>
     {
         switch (state)
         {
-            case SynthesizerState.Speaking:
+            case SpeechState.Speaking:
                 SetStatus("Seslendiriliyor (Text-to-Speech)...", active: true);
                 break;
-            case SynthesizerState.Paused:
+            case SpeechState.Paused:
                 SetStatus("Seslendirme duraklatıldı", active: true);
                 break;
             default:
+                btnPause.Text = "Duraklat";
                 if (!_stt.IsListening)
                 {
                     SetStatus("Hazır");
@@ -140,7 +146,7 @@ public partial class MainForm : Form
         _stt.Stop();
         btnListen.Enabled = true;
         btnStopStt.Enabled = false;
-        if (_tts.State != SynthesizerState.Speaking)
+        if (_tts.State != SpeechState.Speaking)
         {
             SetStatus("Hazır");
         }

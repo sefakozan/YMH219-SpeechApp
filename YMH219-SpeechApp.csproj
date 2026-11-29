@@ -2,7 +2,9 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Windows.Media.SpeechSynthesis (WinRT) API'leri için Windows 10 SDK hedeflenir. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -11,7 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Windows Konuşma API'si (TTS + STT). Yalnızca Windows üzerinde çalışır. -->
+    <!-- Konuşma tanıma (STT) için Windows Konuşma API'si -->
     <PackageReference Include="System.Speech" Version="8.0.0" />
   </ItemGroup>
 
