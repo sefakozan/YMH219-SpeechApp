@@ -1,11 +1,13 @@
-# YMH219 · Speech-to-Text ve Text-to-Speech Uygulaması
+# SpeechApp — Türkçe Metin Okuma ve Konuşma Tanıma
+
+**YMH219 Nesne Tabanlı Programlama  ·  4. Ödev  ·  C# / .NET 8  ·  Windows Forms**
 
 Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (4. Ödev) kapsamında
 geliştirilmiş, ses ve metin arasında **çift yönlü** dönüşüm yapan bir Windows Forms
 uygulamasıdır. Kullanıcı yazdığı metni sesli okutabilir (Text-to-Speech) ve
 mikrofondan gelen konuşmayı metne çevirebilir (Speech-to-Text).
 
-## Kullanılan Teknoloji / NuGet Paketleri
+## Kullanılan Teknolojiler ve NuGet Paketleri
 
 - C# / .NET 8 (`net8.0-windows10.0.19041.0`)
 - Windows Forms
@@ -19,7 +21,7 @@ mikrofondan gelen konuşmayı metne çevirebilir (Speech-to-Text).
 > Eski `System.Speech` kütüphanesinde Türkçe konuşma tanıyıcısı bulunmadığı ve yalnızca
 > İngilizce sesler göründüğü için Türkçe destekli bu API/kütüphaneler tercih edilmiştir.
 
-## Kurulum ve Çalıştırma Adımları
+## Kurulum ve Çalıştırma
 
 1. `YMH219-SpeechApp.csproj` dosyasını Visual Studio 2022 ile açın (.NET 8 SDK gerekir).
 2. İlk derlemede `Vosk` ve `NAudio` paketleri NuGet'ten otomatik geri yüklenir.
@@ -37,7 +39,7 @@ mikrofondan gelen konuşmayı metne çevirebilir (Speech-to-Text).
 dotnet run --project YMH219-SpeechApp.csproj
 ```
 
-## Uygulamanın Temel Özellikleri
+## Temel Özellikler
 
 **Text-to-Speech (Metin → Konuşma)**
 - `RichTextBox` içindeki metin, varsa **Türkçe sesle** doğal telaffuzla okutulur.
@@ -73,7 +75,7 @@ dotnet run --project YMH219-SpeechApp.csproj
 |---|---|
 | ![Uygulama ekranı](screenshots/spechapp.png) | ![Türkçe seslendirme](screenshots/seslendirme.png) |
 
-## Bilinen Sınırlamalar / Geliştirme Notları
+## Bilinen Sınırlamalar ve Geliştirme Notları
 
 - Uygulama yalnızca Windows 10 (1809) ve üzeri sürümlerde çalışır.
 - Vosk'un yerel kütüphanesi yalnızca x64 için yayımlandığından proje `x64` olarak derlenir;
